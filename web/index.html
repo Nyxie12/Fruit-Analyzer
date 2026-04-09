@@ -13,9 +13,16 @@
         <p class="subtitle">Point your camera at a fruit</p>
       </header>
 
-      <section class="camera-wrap">
+      <section class="camera-wrap" id="camera-wrap">
         <video id="video" playsinline muted autoplay></video>
-        <div id="status" class="status idle">Camera off</div>
+        <div class="viewfinder" aria-hidden="true">
+          <span class="vf-corner tl"></span>
+          <span class="vf-corner tr"></span>
+          <span class="vf-corner bl"></span>
+          <span class="vf-corner br"></span>
+        </div>
+        <div class="flash-overlay" aria-hidden="true"></div>
+        <div id="status" class="status idle"><span class="dot"></span><span>Camera off</span></div>
       </section>
 
       <div class="controls">

@@ -7,6 +7,14 @@ const statusEl = document.getElementById("status") as HTMLElement;
 const resultEl = document.getElementById("result") as HTMLElement;
 const startBtn = document.getElementById("start-btn") as HTMLButtonElement;
 const analyzeBtn = document.getElementById("analyze-btn") as HTMLButtonElement;
+const cameraWrap = document.getElementById("camera-wrap") as HTMLElement;
+
+function flashCapture(): void {
+  cameraWrap.classList.remove("flash");
+  // Force reflow so the animation can restart on repeated presses.
+  void cameraWrap.offsetWidth;
+  cameraWrap.classList.add("flash");
+}
 
 const detector = new Detector({ video, statusEl, resultEl });
 let running = false;
@@ -35,5 +43,6 @@ startBtn.addEventListener("click", async () => {
 });
 
 analyzeBtn.addEventListener("click", () => {
+  flashCapture();
   void detector.analyzeNow();
 });
