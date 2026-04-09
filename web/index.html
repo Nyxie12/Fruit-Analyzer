@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Fruit Analyzer</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>Fruit Analyzer</h1>
+        <p class="subtitle">Point your camera at a fruit</p>
+      </header>
+
+      <section class="camera-wrap">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="status" class="status idle">Camera off</div>
+      </section>
+
+      <div class="controls">
+        <button id="start-btn" type="button">Start camera</button>
+        <button id="analyze-btn" type="button" disabled>Analyze now</button>
+      </div>
+
+      <section id="result" class="result hidden"></section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
